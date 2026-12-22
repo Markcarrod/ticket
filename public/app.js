@@ -738,8 +738,11 @@ document.getElementById('sendTransferBtn').addEventListener('click', () => {
   showToast(`Transferred ${checkedCount} ticket${checkedCount > 1 ? 's' : ''} to ${email}`);
 });
 
-// Initial load of existing events in background
+// Initial load of existing events in background & register iOS PWA service worker
 (async function init() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
   try {
     const res = await fetch('/api/events');
     if (res.ok) {
