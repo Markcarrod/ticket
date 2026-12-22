@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#000000" />
+  <title>My Tickets</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- VIEW 1: NEW EVENT FORM -->
+    <section id="view-form" class="view active">
+      <main class="page-wrapper">
+        <section class="form-card" aria-label="New Event Form">
+          <header class="form-header">
+            <h1>New Event</h1>
+            <button type="button" id="cancelBtn" class="cancel-btn" aria-label="Cancel">
+              <span aria-hidden="true">&times;</span> Cancel
+            </button>
+          </header>
+
+          <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+          <form id="eventForm" novalidate>
+            <div class="field">
+              <label for="tab">Tab:</label>
+              <div class="select-wrapper">
+                <select id="tab" name="tab">
+                  <option value="Upcoming" selected>Upcoming</option>
+                  <option value="Past">Past</option>
+                  <option value="Featured">Featured</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="showTitle">Show Title:</label>
+              <input type="text" id="showTitle" name="showTitle" />
+            </div>
+
+            <div class="field">
+              <label for="ticketType">Ticket Type:</label>
+              <input type="text" id="ticketType" name="ticketType" />
+            </div>
+
+            <div class="field">
+              <label for="imageLink">Image Link:</label>
+              <input type="url" id="imageLink" name="imageLink" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Date:</label>
+                <input type="text" id="date" name="date" placeholder="e.g. Oct 20, 2025" />
+              </div>
+              <div class="field">
+                <label for="time">Time:</label>
+                <input type="text" id="time" name="time" placeholder="e.g. 8:00 PM" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dayOfWeek">Day of week:</label>
+              <input type="text" id="dayOfWeek" name="dayOfWeek" />
+            </div>
+
+            <div class="field">
+              <label for="country">Country:</label>
+              <input type="text" id="country" name="country" />
+            </div>
+
+            <div class="field">
+              <label for="location">Location:</label>
+              <input type="text" id="location" name="location" />
+            </div>
+
+            <div class="field">
+              <label for="venue">Venue:</label>
+              <input type="text" id="venue" name="venue" />
+            </div>
+
+            <div class="field">
+              <label for="ticketStandard">Ticket Standard:</label>
+              <input type="text" id="ticketStandard" name="ticketStandard" placeholder="Standard Tickets" />
+            </div>
+
+            <div class="field">
+              <label for="admissionType">Admission Type:</label>
+              <div class="select-wrapper">
+                <select id="admissionType" name="admissionType">
+                  <option value="Normal" selected>Normal</option>
+                  <option value="VIP">VIP</option>
+                  <option value="General Admission">General Admission</option>
+                  <option value="Early Bird">Early Bird</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sec">Sec:</label>
+              <input type="text" id="sec" name="sec" />
+            </div>
+
+            <div class="field">
+              <label for="row">Row:</label>
+              <input type="text" id="row" name="row" />
+            </div>
+
+            <div class="field">
+              <label for="seatStartingNumber">Seat (Starting Number):</label>
+              <input type="text" id="seatStartingNumber" name="seatStartingNumber" />
+            </div>
+
+            <div class="field">
+              <label for="level">Level:</label>
+              <input type="text" id="level" name="level" />
+            </div>
+
+            <div class="field">
+              <label for="numberOfTickets">Number of Tickets:</label>
+              <div class="select-wrapper">
+                <select id="numberOfTickets" name="numberOfTickets">
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="flagLink">Flag Link:</label>
+              <input type="url" id="flagLink" name="flagLink" />
+            </div>
+
+            <div class="field">
+              <label for="username">Username:</label>
+              <input type="text" id="username" name="username" />
+            </div>
+
+            <div class="field">
+              <label for="orderNumber">Order Number:</label>
+              <input type="text" id="orderNumber" name="orderNumber" placeholder="e.g. 45-67890/MA" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" />
+            </div>
+
+            <div class="field">
+              <label for="phoneLast4">Last 4 digits of Phone:</label>
+              <input type="text" id="phoneLast4" name="phoneLast4" maxlength="4" inputmode="numeric" />
+            </div>
+
+            <hr class="section-divider" />
+
+            <h2 class="section-title">Form Info</h2>
+
+            <div class="field">
+              <label for="referenceNumber">Reference Number:</label>
+              <input type="text" id="referenceNumber" name="referenceNumber" />
+            </div>
+
+            <div class="field">
+              <label for="orderNumberInfo">Order Number (Info):</label>
+              <input type="text" id="orderNumberInfo" name="orderNumberInfo" />
+            </div>
+
+            <div class="field">
+              <label for="ticketFaceValue">Ticket Face Value:</label>
+              <input type="text" id="ticketFaceValue" name="ticketFaceValue" placeholder="e.g. $120.00" />
+            </div>
+
+            <div class="field">
+              <label for="grandTotal">Grand Total:</label>
+              <input type="text" id="grandTotal" name="grandTotal" placeholder="e.g. $120.00" />
+            </div>
+
+            <div class="field">
+              <label for="deliveryType">Delivery Type:</label>
+              <input type="text" id="deliveryType" name="deliveryType" placeholder="e.g. OFFERING_DELIVERY" />
+            </div>
+
+            <div class="field">
+              <label for="purchaseDate">Purchase Date:</label>
+              <input type="text" id="purchaseDate" name="purchaseDate" placeholder="e.g. Oct 20, 2025" />
+            </div>
+
+            <div class="field">
+              <label for="longBarcodeNumber">Long Barcode Number:</label>
+              <div class="inline-group">
+                <input
+                  type="text"
+                  id="longBarcodeNumber"
+                  name="longBarcodeNumber"
+                  placeholder="Auto-generated on save"
+                />
+                <button type="button" id="generateBarcodeBtn" class="secondary-btn">Generate</button>
+              </div>
+            </div>
+
+            <button type="submit" id="saveEventBtn" class="primary-btn">Save Event</button>
+          </form>
+        </section>
+      </main>
+    </section>
+
+    <!-- VIEW 2: MY EVENTS (MY TICKETS TAB) -->
+    <section id="view-events" class="view">
+      <div id="eventsLoadingOverlay" class="ios-loading-overlay hidden" aria-label="Loading events">
+        <div class="ios-spinner">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <header class="app-topbar">
+        <div class="topbar-spacer"></div>
+        <div class="topbar-title-group">
+          <span class="topbar-title">My Events</span>
+          <img id="eventsFlagImg" class="flag-circle" alt="Country flag" />
+        </div>
+        <button type="button" class="topbar-action" id="eventsHelpBtn">Help</button>
+      </header>
+
+      <div class="subtabs">
+        <button type="button" class="subtab active" data-event-tab="Upcoming" id="tabUpcomingBtn">
+          UPCOMING(<span id="upcomingCount">0</span>)
+        </button>
+        <button type="button" class="subtab" data-event-tab="Past" id="tabPastBtn">
+          PAST(<span id="pastCount">0</span>)
+        </button>
+      </div>
+
+      <div class="events-content">
+        <div class="events-subheader">
+          <h2 id="eventsSubheading">All Upcoming Events</h2>
+          <button type="button" id="addEventIconBtn" class="icon-btn" title="Add New Event" aria-label="Add New Event">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <line x1="12" y1="14" x2="12" y2="18" />
+              <line x1="10" y1="16" x2="14" y2="16" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="eventsList" class="events-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EVENT DETAILS -->
+    <section id="view-detail" class="view">
+      <div id="detailSkeletonOverlay" class="detail-skeleton-overlay hidden" aria-label="Loading event details">
+        <div class="skel-hero">
+          <div class="skel-circle-btn"></div>
+          <div class="skel-help-pill"></div>
+          <div class="skel-date-bar"></div>
+        </div>
+        <div class="skel-info-block">
+          <div class="skel-line lg"></div>
+          <div class="skel-gold-line"></div>
+          <div class="skel-info-row">
+            <div class="skel-line md"></div>
+            <div class="skel-line xs"></div>
+          </div>
+        </div>
+        <div class="skel-body">
+          <div class="skel-btn-bar"></div>
+          <div class="skel-tabs-row">
+            <div class="skel-tab dark"></div>
+            <div class="skel-tab light"></div>
+          </div>
+          <div class="skel-order-row">
+            <div>
+              <div class="skel-line sm"></div>
+              <div class="skel-line xs" style="margin-top:6px;"></div>
+            </div>
+            <div class="skel-dot"></div>
+          </div>
+          <div class="skel-seat-card">
+            <div class="skel-seat-head"></div>
+            <div class="skel-seat-grid">
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+            </div>
+          </div>
+          <div class="skel-seat-card">
+            <div class="skel-seat-head"></div>
+            <div class="skel-seat-grid">
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+              <div><div class="skel-cell-top"></div><div class="skel-cell-bot"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <header class="detail-sticky-header" id="detailStickyHeader">
+        <button type="button" id="detailBackBtn" class="circle-back-btn" aria-label="Back to My Events">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="detail-header-text">
+          <div id="detailHeaderTitle" class="detail-header-title"></div>
+          <div id="detailHeaderSubtitle" class="detail-header-subtitle"></div>
+        </div>
+        <button type="button" id="detailTopBarcodeBtn" class="blue-barcode-pill" aria-label="View Tickets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>
+          </svg>
+        </button>
+      </header>
+
+      <div id="detailHero" class="detail-hero"></div>
+
+      <div class="detail-body">
+        <button type="button" id="viewTicketsBtn" class="view-tickets-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>
+          </svg>
+          <span>View Tickets</span>
+        </button>
+
+        <div class="subtabs detail-subtabs">
+          <button type="button" class="subtab active" data-detail-tab="tickets">Tickets</button>
+          <button type="button" class="subtab" data-detail-tab="extras">Extras</button>
+        </div>
+
+        <div id="detailTicketsPane">
+          <div class="order-row">
+            <div>
+              <div id="detailOrderNumber" class="order-number"></div>
+              <div id="detailTicketCount" class="order-count"></div>
+            </div>
+            <button type="button" id="detailInfoDotsBtn" class="icon-btn" aria-label="Ticket Info">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="1.8"/>
+                <circle cx="12" cy="12" r="1.8"/>
+                <circle cx="12" cy="19" r="1.8"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="detailSeatCards" class="seat-cards-list"></div>
+
+          <div class="map-card">
+            <div class="map-frame-wrap">
+              <iframe id="venueMapFrame" title="Venue Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <a id="openInMapsLink" class="open-maps-badge" target="_blank" rel="noopener noreferrer">Open in Maps &#8599;</a>
+            </div>
+            <a id="getDirectionsLink" class="map-directions-bar" target="_blank" rel="noopener noreferrer">Get Directions</a>
+          </div>
+
+          <div class="social-card">
+            <div class="social-card-visual">
+              <div class="social-mini-poster" id="socialMiniPoster"></div>
+              <div class="social-got-tickets">
+                <span>YOU GOT<br />TICKETS!</span>
+                <div class="social-underline"></div>
+              </div>
+            </div>
+            <div class="social-card-copy">
+              <h3>Post on Social Media</h3>
+              <p>Build hype for the event, and share that you got tickets with your friends and family.</p>
+            </div>
+            <button type="button" id="shareGoingBtn" class="social-share-btn">
+              <span>Share You're Going</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="detailExtrasPane" class="hidden extras-empty">
+          <p>No extras or add-ons for this event.</p>
+        </div>
+      </div>
+
+      <div class="floating-action-pill">
+        <button type="button" class="pill-btn disabled" disabled>
+          <span>&#8593;</span>
+          <span>Upgrade</span>
+        </button>
+        <button type="button" class="pill-btn" id="transferBtn">
+          <span>&#8599;</span>
+          <span>Transfer</span>
+        </button>
+        <button type="button" class="pill-btn disabled" disabled>
+          <span>&#8644;</span>
+          <span>Sell</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TICKET BARCODE VIEW -->
+    <section id="view-barcode" class="view">
+      <header class="barcode-topbar">
+        <button type="button" id="barcodeBackBtn" class="icon-btn" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="barcode-header-text">
+          <div id="barcodeHeaderTitle" class="detail-header-title"></div>
+          <div id="barcodeHeaderSubtitle" class="detail-header-subtitle"></div>
+        </div>
+      </header>
+
+      <div class="barcode-stage">
+        <div class="ticket-pass-card">
+          <div class="ticket-pass-accent"></div>
+          <div class="ticket-pass-media" id="ticketPassMedia">
+            <div class="barcode-white-box">
+              <div class="barcode-warning-text">
+                Screenshots won't get you in
+                <span class="refresh-icon">&#8635;</span>
+              </div>
+              <div class="barcode-graphic-wrap">
+                <canvas id="barcodeCanvas" width="320" height="72"></canvas>
+                <div class="barcode-scan-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-pass-body">
+            <div class="ticket-pass-standard" id="passStandard"></div>
+            <div class="ticket-pass-level-top" id="passLevelTop"></div>
+
+            <div class="ticket-pass-sec-block">
+              <div class="ticket-pass-sec-label">SECTION</div>
+              <div class="ticket-pass-sec-value" id="passSection"></div>
+            </div>
+
+            <div class="ticket-pass-level-bar" id="passLevelBar"></div>
+
+            <div class="ticket-pass-row-seat" id="passRowSeat"></div>
+          </div>
+        </div>
+
+        <div class="barcode-pager">
+          <button type="button" id="prevTicketBtn" class="pager-arrow" aria-label="Previous Ticket">&lsaquo;</button>
+          <span id="ticketPagerText">1 of 1</span>
+          <button type="button" id="nextTicketBtn" class="pager-arrow" aria-label="Next Ticket">&rsaquo;</button>
+        </div>
+
+        <div class="barcode-bottom-actions">
+          <button type="button" id="appleWalletBtn" class="wallet-btn">
+            <span class="wallet-icon">&#128179;</span>
+            <span>Add to Apple Wallet</span>
+          </button>
+          <button type="button" id="ticketInfoBtn" class="ticket-info-pill">
+            <span class="info-circle">i</span>
+            <span>Ticket Info</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: MY ACCOUNT -->
+    <section id="view-account" class="view">
+      <div class="account-content">
+        <div class="account-profile-header">
+          <div class="avatar-ring" id="accountInitials">MH</div>
+          <div>
+            <div class="account-name" id="accountName">Marie Hudson</div>
+            <div class="account-email" id="accountEmail">mariehudson08@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="account-section-label">Personalization</div>
+        <div class="account-group">
+          <button type="button" class="account-row"><span>My Inbox</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>Favorites</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>LOCATION</span><span class="chev">&rsaquo;</span></button>
+        </div>
+
+        <div class="account-section-label">Permissions</div>
+        <div class="account-group">
+          <div class="account-row">
+            <span>Location Based Content</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="account-row">
+            <span>Notifications</span>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="account-section-label">Account</div>
+        <div class="account-group">
+          <button type="button" class="account-row"><span>Edit Details</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>Security</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>Saved Payment Methods</span><span class="chev">&rsaquo;</span></button>
+        </div>
+
+        <div class="account-section-label">Help &amp; Guidance</div>
+        <div class="account-group">
+          <button type="button" class="account-row" id="accountAddEventBtn"><span>+ Add New Event</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>Need Help?</span><span class="chev">&rsaquo;</span></button>
+          <button type="button" class="account-row"><span>Give Us Feedback</span><span class="chev">&rsaquo;</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM TAB BAR (shown on My Events & My Account) -->
+    <nav id="bottomTabBar" class="bottom-tab-bar hidden" aria-label="Main Navigation">
+      <button type="button" class="tab-item" data-nav="form">
+        <span class="tab-icon-circle">t</span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="tab-item" data-nav="events">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Watchlist</span>
+      </button>
+      <button type="button" class="tab-item active" data-nav="events">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+          <path d="M13 5v2M13 17v2M13 11v2"/>
+        </svg>
+        <span>My Tickets</span>
+      </button>
+      <button type="button" class="tab-item" data-nav="account">
+        <span class="tab-avatar-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+          <span class="tab-badge">1</span>
+        </span>
+        <span>My Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TICKET INFO MODAL -->
+  <div id="ticketInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ticketInfoModalTitle">
+    <div class="modal-sheet ticket-info-sheet">
+      <div class="modal-grab-handle"></div>
+      <div class="modal-header centered">
+        <h3 id="ticketInfoModalTitle">Ticket Information</h3>
+      </div>
+      <div id="ticketInfoRows" class="ticket-info-body"></div>
+    </div>
+  </div>
+
+  <!-- TRANSFER AUTHENTICATION SHEET -->
+  <div id="transferAuthModal" class="transfer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferAuthTitle">
+    <div class="transfer-sheet">
+      <div class="transfer-blue-bar">
+        <button type="button" id="cancelTransferAuthBtn" class="transfer-cancel-btn">&times; Cancel</button>
+        <span id="transferAuthTitle" class="transfer-bar-title">Authentication</span>
+        <span class="transfer-bar-spacer"></span>
+      </div>
+
+      <div id="transferAuthSpinnerPane" class="transfer-spinner-pane">
+        <div class="blue-ring-spinner" aria-label="Loading"></div>
+      </div>
+
+      <div id="transferAuthFormPane" class="transfer-form-pane hidden">
+        <div class="auth-illustration-banner">
+          <svg width="124" height="86" viewBox="0 0 124 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="10" width="90" height="58" rx="6" fill="#FFFFFF" />
+            <path d="M18 68L14 80L32 68H18Z" fill="#FFFFFF" />
+            <rect x="26" y="22" width="56" height="34" rx="4" fill="#1741B6" />
+            <text x="34" y="45" fill="#FFFFFF" font-size="16" font-weight="700" letter-spacing="4">***</text>
+            <rect x="78" y="28" width="18" height="24" rx="3" fill="#FBBF24" />
+            <path d="M82 28V22C82 19.2 84.2 17 87 17C89.8 17 92 19.2 92 22V28" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
+            <circle cx="87" cy="40" r="2" fill="#111827" />
+          </svg>
+        </div>
+
+        <div class="auth-white-body">
+          <h2>Authenticate Your Account</h2>
+          <p id="authPhonePrompt" class="auth-prompt">
+            A one-time code has been sent to ******2608. Please enter your code.
+          </p>
+
+          <label for="oneTimeCodeInput" class="auth-code-label">One-Time Code</label>
+          <input type="text" id="oneTimeCodeInput" class="auth-code-input" inputmode="numeric" autocomplete="one-time-code" />
+          <p class="auth-hint">It may take a minute to receive your code.</p>
+
+          <div id="authConfirmedMsg" class="auth-confirmed-msg hidden">
+            Account authenticated. Ready to transfer tickets.
+          </div>
+
+          <button type="button" id="confirmCodeBtn" class="auth-confirm-btn" disabled>Confirm Code</button>
+        </div>
+      </div>
+
+      <div id="transferSelectPane" class="transfer-form-pane hidden">
+        <div class="auth-white-body">
+          <h2>Select Tickets to Transfer</h2>
+          <p class="auth-prompt">Choose the seats you want to send and enter the recipient's details.</p>
+          <div id="transferSeatOptions" class="transfer-select-list"></div>
+
+          <label for="transferRecipientEmail" class="auth-code-label">Recipient Email</label>
+          <input type="email" id="transferRecipientEmail" class="auth-code-input" placeholder="name@example.com" />
+
+          <button type="button" id="sendTransferBtn" class="auth-confirm-btn" style="margin-top: 18px;">Send Tickets</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
