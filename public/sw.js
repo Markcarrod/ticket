@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ticket-app-v1';
-const STATIC_ASSETS = ['/', '/styles.css', '/app.js', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'ticket-app-v2';
+const STATIC_ASSETS = ['/', '/styles.css', '/app.js', '/manifest.json', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
